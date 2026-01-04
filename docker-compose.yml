@@ -1,0 +1,80 @@
+services:
+  # Redis cache
+  redis:
+    image: redis:7-alpine
+    container_name: cache-redis
+    ports:
+      - "6379:6379"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # App with no cache (baseline)
+  app-baseline:
+    build: .
+    container_name: cache-app-baseline
+    environment:
+      - PORT=3001
+      - CACHE_STRATEGY=none
+    ports:
+      - "3001:3001"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+
+  # App with in-memory cache
+  app-memory:
+    build: .
+    container_name: cache-app-memory
+    environment:
+      - PORT=3002
+      - CACHE_STRATEGY=memory
+    ports:
+      - "3002:3002"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+
+  # App with Redis cache
+  app-redis:
+    build: .
+    container_name: cache-app-redis
+    environment:
+      - PORT=3003
+      - CACHE_STRATEGY=redis
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "3003:3003"
+    depends_on:
+      - redis
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+
+  # App with hybrid cache
+  app-hybrid:
+    build: .
+    container_name: cache-app-hybrid
+    environment:
+      - PORT=3004
+      - CACHE_STRATEGY=hybrid
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "3004:3004"
+    depends_on:
+      - redis
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M

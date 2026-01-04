@@ -1,0 +1,31 @@
+{
+  "name": "caching-performance-optimization",
+  "version": "1.0.0",
+  "description": "System Design Series Part 3: Demonstrating cache strategies and performance optimization",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "test-baseline": "node benchmarks/test-baseline.js",
+    "test-memory": "node benchmarks/test-memory-cache.js",
+    "test-redis": "node benchmarks/test-redis-cache.js",
+    "test-hybrid": "node benchmarks/test-hybrid-cache.js",
+    "compare": "node benchmarks/compare-all.js",
+    "dashboard": "node benchmarks/generate-dashboard.js"
+  },
+  "keywords": [
+    "caching",
+    "performance",
+    "redis",
+    "system-design",
+    "benchmarking",
+    "optimization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "redis": "^4.6.0",
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2"
+  }
+}
